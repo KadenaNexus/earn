@@ -104,6 +104,7 @@ main.wrap{padding:56px 20px 120px}
 .hero p{color:var(--muted);max-width:52ch;margin:18px 0 28px;font-size:16px}
 .mine{display:flex;flex-wrap:wrap;gap:32px;padding-top:22px;border-top:1px solid var(--line)}
 .mine div span{display:block;font-size:13px;color:var(--muted)}
+.mine small{display:block;font-size:12px;color:var(--muted);margin-top:2px;max-width:220px}
 .feed{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 10px;display:flex;flex-direction:column;min-height:260px}
 .feed h2{font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .feed h2 small{font:500 12px var(--body);color:var(--teal-text);display:flex;align-items:center;gap:6px}

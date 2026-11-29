@@ -24,7 +24,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 <script src="/fonts.js" defer></script>
 <link rel="stylesheet" href="/styles.css?v=20261019s">
-<link rel="stylesheet" href="/games.css?v=20261109a">
+<link rel="stylesheet" href="/games.css?v=20261129a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -81,10 +81,11 @@
         <p>Every prize is locked in an on-chain escrow before a round opens. Win, and an AI agent on Kadena checks how you played and pays you from escrow, usually within a few minutes.</p>
         <p class="ai-line"><span class="badge ai"><svg class="ai-bot" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 2.5v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="2.6" r="1.6" fill="currentColor"/><rect x="3.5" y="6.5" width="17" height="13" rx="4" fill="currentColor"/><circle class="ai-bot-face" cx="9" cy="12.2" r="1.9"/><circle class="ai-bot-face" cx="15" cy="12.2" r="1.9"/><path class="ai-bot-mouth" d="M9.2 16.2h5.6" stroke-width="1.6" stroke-linecap="round"/><path d="M1.8 11v4M22.2 11v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Reviewed &amp; paid by AI agent</span> Anything that looks automated goes to a human instead.</p>
         <div class="mine">
-          <div><span>Wins paid</span><b id="gWins">0</b></div>
-          <div><span>KDA paid to players</span><b class="kda lg" id="gKda">0</b></div>
+          <div><span>Wins paid since launch</span><b id="gWins">0</b></div>
+          <div><span>KDA paid to players since launch</span><b class="kda lg" id="gKda">0</b></div>
           <div><span>Open prizes</span><b class="kda lg" id="gOpen">0</b></div>
         </div>
+        <p class="g-earn-total" id="gEarnTotal" hidden></p>
       </div>
       <aside class="feed" aria-label="Recent wins">
         <h2>Recent wins <small>Confirmed on Chainweb</small></h2>
@@ -145,6 +146,6 @@
 </footer>
 
 <script src="/theme.js" defer></script>
-<script type="module" src="/games.js?v=20261109a"></script>
+<script type="module" src="/games.js?v=20261129a"></script>
 </body>
 </html>
