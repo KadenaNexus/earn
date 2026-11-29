@@ -120,6 +120,12 @@ function endsIn(deadline) { const h = (Date.parse(deadline) - Date.now()) / 3600
 function renderLobby() {
   const d = state.data, rules = d.rules;
   $('#gWins').textContent = fmt(d.stats.wins); $('#gKda').textContent = fmt(d.stats.kda);
+  fetch('/api/stats').then(r => r.ok ? r.json() : null).then(t => {
+    if (!t || !Number(t.kda_paid)) return;
+    const el = $('#gEarnTotal');
+    el.innerHTML = `All of Kadena Earn, tasks and games together, has paid <b>${fmt(t.kda_paid)} KDA</b> in ${Number(t.paid_submissions).toLocaleString('en-US')} payouts since launch.`;
+    el.hidden = false;
+  }).catch(() => {});
   $('#gOpen').textContent = fmt(d.rounds.reduce((s, r) => s + Number(r.reward) * r.left, 0));
   $('#gFeed').innerHTML = d.recent.length ? d.recent.map(p => `<li><span class="who">${esc(p.who)}</span><b class="kda">${fmt(p.reward)}</b><span class="what">Won ${esc(d.games.find(g => g.id === p.game)?.name || 'a game')}</span><span class="tx">${p.tx ? `<a href="/transactions/${esc(p.tx)}?chain=1" target="_blank" rel="noopener noreferrer">${esc(short(p.tx))}</a>` : ''}</span>${p.ai ? `<a class="badge ai feed-ai" href="/ai-receipts/${esc(p.receipt)}">${ROBOT} Reviewed &amp; paid by AI agent</a>` : ''}</li>`).join('') : '<li class="empty">No wins paid yet. Be the first.</li>';
   const total = rules.wins_per_day_total || 20;

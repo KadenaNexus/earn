@@ -262,3 +262,6 @@
 .g-stats tfoot td{font-weight:600;border-bottom:0}
 .g-bar{display:block;height:3px;border-radius:2px;background:var(--orange,#E8781A);margin-top:4px;opacity:.75}
 .g-empty{color:var(--muted);font-size:12px}
+
+/* All-time total across Kadena Earn */
+.g-earn-total{margin:14px 0 0;font-size:14px;color:var(--muted)}.g-earn-total b{color:var(--ink,inherit);font-weight:600}
