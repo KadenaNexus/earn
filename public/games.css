@@ -260,7 +260,7 @@
 .g-stats th:first-child,.g-stats td:first-child{text-align:left;position:relative;min-width:140px}
 .g-stats th{font-weight:600;font-size:12px;color:var(--muted)}
 .g-stats tfoot td{font-weight:600;border-bottom:0}
-.g-bar{display:block;height:3px;border-radius:2px;background:var(--orange,#E8781A);margin-top:4px;opacity:.75}
+.g-stat-bar{display:block;height:3px;border-radius:2px;background:var(--orange,#E8781A);margin-top:4px;opacity:.75}
 .g-empty{color:var(--muted);font-size:12px}
 
 /* All-time total across Kadena Earn */

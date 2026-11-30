@@ -266,7 +266,7 @@ function renderStats(per) {
   const ago = t => { if (!t) return 'never'; const d = Math.floor((Date.now() - new Date(t)) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
   const tot = k => rows.reduce((s, r) => s + r[k + w], 0);
   $('#statsTable').innerHTML = `<div class="g-stats-wrap"><table class="g-stats"><thead><tr><th>Game</th><th>Plays</th><th>Players</th><th>Wins</th><th>KDA paid</th><th>Win rate</th><th>Last played</th><th>Open</th></tr></thead><tbody>
-    ${rows.map((r, i) => `<tr><td>${i === 0 && top ? '🏆 ' : ''}${esc(r.name)}<span class="g-bar" style="width:${top ? Math.round(100 * r['plays' + w] / top) : 0}%"></span></td>
+    ${rows.map((r, i) => `<tr><td>${i === 0 && top ? '🏆 ' : ''}${esc(r.name)}<span class="g-stat-bar" style="width:${top ? Math.round(100 * r['plays' + w] / top) : 0}%"></span></td>
       <td>${r['plays' + w]}</td><td>${r['players' + w]}</td><td>${r['wins' + w]}</td><td>${fmt(r['kda' + w])}</td>
       <td>${r['plays' + w] ? Math.round(100 * r['wins' + w] / r['plays' + w]) + '%' : '–'}</td><td>${ago(r.last_played)}</td>
       <td>${r.open_rounds ? r.open_rounds : '<span class="g-empty">empty</span>'}</td></tr>`).join('')}

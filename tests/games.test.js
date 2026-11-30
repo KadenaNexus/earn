@@ -761,3 +761,11 @@ test('Owner game stats: plays, players, wins and KDA per game, all-time and last
    assert.deepEqual([tiles.plays, tiles.wins, tiles.kda, tiles.last_played], [0, 0, 0, null]);
  } finally { await t.close(); }
 });
+
+test('games.css: the game header (.g-bar) is defined once, not overridden by other components', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../public/games.css', import.meta.url), 'utf8');
+  const rules = css.match(/(^|[}\s])\.g-bar\s*\{[^}]*\}/g) || [];
+  assert.ok(rules.every(r => !/height\s*:\s*3px/.test(r)), 'the game header must not get the stats bar style');
+  assert.ok(css.includes('.g-stat-bar{'), 'the stats table uses its own class');
+});
